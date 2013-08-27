@@ -1,4 +1,4 @@
-Addition of Char, String and Bytes utilities.
+jDataView has addition of Char, String and Bytes utilities.
 String operations globally support 'binary' (by default) and 'utf8' encodings; Char is always one-byte 'binary'.
 
 * `getChar(byteOffset)`

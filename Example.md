@@ -1,4 +1,4 @@
-First we need a file. Either you get it through XHR or use the createBuffer utility.
+First we need a file. Either you get it through XHR, File API or just using the `createBuffer` utility.
 
 ```javascript
 var file = jDataView.createBuffer(
@@ -10,7 +10,7 @@ var file = jDataView.createBuffer(
 );
 ```
 
-Now we use the DataView as defined in the specification, the only thing that changes is the j before jDataView.
+Now we use the DataView as defined in the specification. The only thing that changes is the "j" in the front of "DataView".
 
 ```javascript
 var view = new jDataView(file);
