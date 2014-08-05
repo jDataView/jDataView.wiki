@@ -1,5 +1,8 @@
-jDataView has addition of Char, String and Bytes utilities.
-String operations globally support 'binary' (by default) and 'utf8' encodings; Char is always one-byte 'binary'.
+jDataView has support for additional Char, String and Bytes types.
+
+String operations globally support 'binary' (by default) and 'utf-8' encodings; Char is always one-byte 'binary'.
+
+In Node.js and browsers with native or [polyfilled](https://github.com/inexorabletash/text-encoding) [`TextEncoder`](https://developer.mozilla.org/en-US/docs/Web/API/TextEncoder.encode)/[`TextDecoder`](https://developer.mozilla.org/en-US/docs/Web/API/TextDecoder.decode) support other encodings will be supported, too.
 
 * `getChar(byteOffset)`
 * `setChar(byteOffset, char)`
