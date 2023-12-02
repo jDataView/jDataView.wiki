@@ -8,7 +8,7 @@ Of course, jDataView also has corresponding `writeXXX` versions: `writeBigInt64`
 ## Regular `Number`s
 
 > [!WARNING]
-> For values larger than [`Number.MAX_SAFE_INTEGER`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER), consider using the `BigInt` methods above
+> For values larger than [`Number.MAX_SAFE_INTEGER`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER), consider using the `BigInt` methods above.
 
 jDataView was around before `BigInt`s existed! At the time, there was no option but to implement Int64 methods in a bespoke way.
 
