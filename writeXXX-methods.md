@@ -11,25 +11,29 @@ To provide nicer ergonomics, jDataView provides a series of `writeXXX` methods t
 
 ## Method reference
 
-- `writeXXX(value, ...)` _(works for any `setXXX(undefined, value, ...)` method)_
+`writeXXX(value, ...)` _(works for any `setXXX(undefined, value, ...)` method)_
 
-### Native DataView types
-- `writeFloat64(value: number, littleEndian?: boolean)`
-- `writeFloat32(value: number, littleEndian?: boolean)`
-- `writeBigInt64(value: bigint, littleEndian?: boolean)`
-- `writeBigUint64(value: bigint, littleEndian?: boolean)`
-- `writeInt32(value: number, littleEndian?: boolean)`
-- `writeUint32(value: number, littleEndian?: boolean)`
-- `writeInt16(value: number, littleEndian?: boolean)`
-- `writeUint16(value: number, littleEndian?: boolean)`
-- `writeInt8(value: number, littleEndian?: boolean)`
-- `writeUint8(value: number, littleEndian?: boolean)`
-- `writeInt64(value: number, littleEndian?: boolean)`
-- `writeUint64(value: number, littleEndian?: boolean)`
+### Native `DataView` types
+```ts
+writeFloat64(value: number, littleEndian?: boolean): void
+writeFloat32(value: number, littleEndian?: boolean): void
+writeBigInt64(value: bigint, littleEndian?: boolean): void
+writeBigUint64(value: bigint, littleEndian?: boolean): void
+writeInt32(value: number, littleEndian?: boolean): void
+writeUint32(value: number, littleEndian?: boolean): void
+writeInt16(value: number, littleEndian?: boolean): void
+writeUint16(value: number, littleEndian?: boolean): void
+writeInt8(value: number, littleEndian?: boolean): void
+writeUint8(value: number, littleEndian?: boolean): void
+writeInt64(value: number, littleEndian?: boolean): void
+writeUint64(value: number, littleEndian?: boolean): void
+```
 
 ### jDataView types
-- `writeBytes(value: ArrayLike<number>)`
-- `writeString(subString: string, encoding?: string)`
-- `writeChar(character: string)`
-- `writeSigned(value: number, bitLength: number)`
-- `writeUnsigned(value: number, bitLength: number)`
+```ts
+writeBytes(value: ArrayLike<number>): void
+writeString(subString: string, encoding?: string): void
+writeChar(character: string): void
+writeSigned(value: number, bitLength: number): void
+writeUnsigned(value: number, bitLength: number): void
+```
