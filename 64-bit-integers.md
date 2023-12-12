@@ -17,18 +17,24 @@ Now, these methods are kept as helpful utilities. Be careful though, because the
 
 ## Reference
 
+### Native `DataView` methods
+```ts
+getBigInt64(byteOffset: number | undefined, littleEndian?: boolean): bigint
+setBigInt64(byteOffset: number | undefined, value: bigint, littleEndian?: boolean): void
+writeBigInt64(value: bigint, littleEndian?: boolean): void
+
+getBigUint64(byteOffset: number | undefined, littleEndian?: boolean): bigint
+setBigUint64(byteOffset: number | undefined, value: bigint, littleEndian?: boolean): void
+writeBigUint64(value: bigint, littleEndian?: boolean): void
+```
+
+### jDataView's extra methods
 ```ts
 getInt64(byteOffset: number | undefined, littleEndian?: boolean): number
 setInt64(byteOffset: number | undefined, value: number, littleEndian?: boolean): void
 writeInt64(value: number, littleEndian?: boolean): void
+
 getUint64(byteOffset: number | undefined, littleEndian?: boolean): number
 setUint64(byteOffset: number | undefined, value: number, littleEndian?: boolean): void
 writeUint64(value: number, littleEndian?: boolean): void
-
-getBigInt64(byteOffset: number | undefined, littleEndian?: boolean): bigint
-setBigInt64(byteOffset: number | undefined, value: bigint, littleEndian?: boolean): void
-writeBigInt64(value: bigint, littleEndian?: boolean): void
-getBigUint64(byteOffset: number | undefined, littleEndian?: boolean): bigint
-setBigUint64(byteOffset: number | undefined, value: bigint, littleEndian?: boolean): void
-writeBigUint64(value: bigint, littleEndian?: boolean): void
 ```
