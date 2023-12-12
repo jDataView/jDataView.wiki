@@ -15,9 +15,20 @@ jDataView was around before `BigInt`s existed! At the time, there was no option 
 
 Now, these methods are kept as helpful utilities. Be careful though, because they'll just return regular numbers, so you will lose precision when reading very large numbers.
 
-* `getInt64(byteOffset, littleEndian)`
-* `setInt64(byteOffset, value, littleEndian)`
-* `writeInt64(value, littleEndian)`
-* `getUint64(byteOffset, littleEndian)`
-* `setUint64(byteOffset, value, littleEndian)`
-* `writeUint64(value, littleEndian)`
+## Reference
+
+```ts
+getInt64(byteOffset: number | undefined, littleEndian?: boolean): number
+setInt64(byteOffset: number | undefined, value: number, littleEndian?: boolean): void
+writeInt64(value: number, littleEndian?: boolean): void
+getUint64(byteOffset: number | undefined, littleEndian?: boolean): number
+setUint64(byteOffset: number | undefined, value: number, littleEndian?: boolean): void
+writeUint64(value: number, littleEndian?: boolean): void
+
+getBigInt64(byteOffset: number | undefined, littleEndian?: boolean): bigint
+setBigInt64(byteOffset: number | undefined, value: bigint, littleEndian?: boolean): void
+writeBigInt64(value: bigint, littleEndian?: boolean): void
+getBigUint64(byteOffset: number | undefined, littleEndian?: boolean): bigint
+setBigUint64(byteOffset: number | undefined, value: bigint, littleEndian?: boolean): void
+writeBigUint64(value: bigint, littleEndian?: boolean): void
+```
