@@ -9,7 +9,7 @@ jDataView allows passing `undefined` as the `byteOffset` for [sequential writes]
 
 To provide nicer ergonomics, jDataView provides a series of `writeXXX` methods that correspond to each of the `setXXX` methods. These `writeXXX` methods automatically set the `byteOfffset` parameter to `undefined`.
 
-## Method reference
+## Reference
 
 `writeXXX(value, ...)` _(works for any `setXXX(undefined, value, ...)` method)_
 
