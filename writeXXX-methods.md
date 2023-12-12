@@ -29,7 +29,7 @@ writeInt64(value: number, littleEndian?: boolean): void
 writeUint64(value: number, littleEndian?: boolean): void
 ```
 
-### jDataView types
+### jDataView's extra types
 ```ts
 writeBytes(value: ArrayLike<number>): void
 writeString(subString: string, encoding?: string): void
