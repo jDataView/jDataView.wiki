@@ -18,6 +18,7 @@ Now, these methods are kept as helpful utilities. Be careful though, because the
 ## Reference
 
 ### Native `DataView` methods
+(with jDataView extensions for [sequential writes](https://github.com/jDataView/jDataView/wiki/Operation-control))
 ```ts
 getBigInt64(byteOffset: number | undefined, littleEndian?: boolean): bigint
 setBigInt64(byteOffset: number | undefined, value: bigint, littleEndian?: boolean): void
