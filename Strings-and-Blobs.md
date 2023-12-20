@@ -3,12 +3,14 @@
 
 ## Explanation
 
-jDataView supports additional Char, String and Bytes types.
+jDataView supports additional `Char`, `String` and `Bytes` types.
 
 `String` operations all support `'binary'` (by default) and `'utf-8'` encodings.
 Additionally, `getString` supports all the encodings supported by TextDecoder](https://developer.mozilla.org/en-US/docs/Web/API/TextDecoder/encoding).
 
 `Char` is always encoded as one-byte `'binary'`.
+
+The setter methods for `Bytes` will accept any `ArrayLike<number>`, but the getter method will always return a `Uint8Array` of bytes.
 
 ## Reference
 
