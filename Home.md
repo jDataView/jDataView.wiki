@@ -1,15 +1,45 @@
-There are three ways to read a binary file from the browser.
+> [!NOTE]
+> This page has been updated for jDataView 3
 
-* The first one is to download the file through XHR with [charset=x-user-defined](https://developer.mozilla.org/en/using_xmlhttprequest#Receiving_binary_data). You get the file as a **String**, convert it to byte **Array** and you have to rewrite all the decoding and encoding functions (getUint16, getFloat32, ...). All the browsers support this.
+## Explanation
+jDataView is a drop-in replacement for JavaScript's built-in [`DataView`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView) class, adding methods for writing strings, individual bits, arbitrary-sized integers, and more.
 
-* Then browsers that implemented **Canvas** also added **CanvasPixelArray** as part of **ImageData**. It is fast byte array that is created and used internally by `<canvas />` element for manipulating low-level image data. We can create such host element and use it as factory for our own instances of this array.
+## Installation
+jDataView is published on [npm](https://www.npmjs.com/package/jdataview), so you may install it like so:
+```sh
+npm add jdataview
+```
+> Note that TypeScript definitions are now included in the `jdataview` package automatically.
 
-* Then browsers that implemented **WebGL** added **ArrayBuffer**. It is a plain buffer that can be read with views called **TypedArrays** (Int32Array, Float64Array, ...). You can use them to decode the file but this is not very handy. It has big drawback, it can't read non-aligned data (but we can actually hack that). So they replaced **CanvasPixelArray** with **Uint8ClampedArray** (same as Uint8Array, but cuts off numbers outside 0..255 range).
+## Usage
+`jDataView` functions as a drop-in replacement for the native `DataView` API, with extra features on top:
+```js
+import { jDataView } from "jdataview";
 
-* A new revision of the specification added **DataViews**. It is a view around your buffer that can read/write arbitrary data types directly through functions: getUint32, getFloat64 ...
+// Construct jDataView the same way you would construct a regular DataView
+// You may also pass a string or array of numbers, and jDataView will parse
+// that into an ArrayBuffer automatically
+const view = new jDataView(new ArrayBuffer(100));
 
-And one way to read a binary file from the server.
+// The regular methods all work as before
+view.setInt16(0, 256, true);
 
-* **NodeJS Buffers**. They appeared in [Node 0.4.0](http://nodejs.org/docs/v0.4.0/api/buffers.html). [Node 0.5.0](http://nodejs.org/docs/v0.5.0/api/buffers.html) added a DataView-like API. And [Node 0.6.0](http://nodejs.org/docs/v0.6.0/api/buffers.html) changed the API naming convention.
+const msg = "Hello there";
 
-**jDataView** provides the **DataView API** with own convenient extensions using the best available option between Arrays, TypedArrays, NodeJS Buffers and DataViews.
+// jDataView maintains an internal byte-cursor, which lets you use
+// the API in a much more ergonomic way. For example, jDataView's
+// writeXXX methods are much the same as the setXXX methods,
+// but the byte-cursor position is used instead of passing an offset
+view.writeString(msg);
+view.writeBigInt64(2011n);
+
+// seek(pos) changes the byte position of jDataView's internal 'cursor.' 
+view.seek(0);
+
+// You need to specify the byte length for strings (which for ASCII text is just the length)
+console.log(view.getString(msg.length)); // > Hello there
+
+// Passing an offset is optional - if you don't, jDataView uses the byte-cursor position
+// jDataView also has methods that let you use bigger Numbers than JavaScript supports - you'll just lose precision
+console.log(view.getInt64()); // > 2011
+```
