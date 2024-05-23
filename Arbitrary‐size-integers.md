@@ -10,7 +10,7 @@ These methods allow you to use a `bitLength` less than or equal to 32 bits.
 Don't forget to manually ensure byte padding before reading non-bitfield values after calling these methods (if you implement some standard popular format, it's most likely already done for you).
 
 ## Reference
-
+See [writeXXX methods](https://github.com/jDataView/jDataView/wiki/writeXXX-methods) to understand the `write` variants of the `set` methods.
 ```ts
 // Get an integer of any bit length up to 32
 getSigned(bitLength: number, byteOffset?: number): number
