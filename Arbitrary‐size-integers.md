@@ -12,11 +12,15 @@ Don't forget to manually ensure byte padding before reading non-bitfield values 
 ## Reference
 
 ```ts
+// Get an integer of any bit length up to 32
 getSigned(bitLength: number, byteOffset?: number): number
+// Set a signed integer of any bit length up to 32
 setSigned(byteOffset: number | undefined, value: number, bitLength: number): void
 writeSigned(value: number, bitLength: number): void
 
+// Get an unsigned integer of any bit length up to 32
 getUnsigned(bitLength: number, byteOffset?: number): number
+// Set an unsigned integer of any bit length up to 32
 setUnsigned(byteOffset: number | undefined, value: number, bitLength: number): void
 writeUnsigned(value: number, bitLength: number): void
 ```
