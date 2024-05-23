@@ -16,6 +16,7 @@ jDataView was around before `BigInt`s existed! At the time, there was no option 
 Now, these methods are kept as helpful utilities. Be careful though, because they'll just return regular numbers, so you will lose precision when reading very large numbers.
 
 ## Reference
+See [writeXXX methods](https://github.com/jDataView/jDataView/wiki/writeXXX-methods) to understand the `write` variants of the `set` methods.
 
 ### Native `DataView` methods
 (with jDataView extensions for [sequential writes](https://github.com/jDataView/jDataView/wiki/Operation-control))
@@ -30,7 +31,6 @@ writeBigUint64(value: bigint, littleEndian?: boolean): void
 ```
 
 ### jDataView's extra methods
-See [writeXXX methods](https://github.com/jDataView/jDataView/wiki/writeXXX-methods) to understand the `write` variants of the `set` methods.
 ```ts
 // Get a 64 bit integer. Returns a regular Number, not a BigInt.
 // For more precision, use `getBigInt64()`
