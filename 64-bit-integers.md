@@ -30,12 +30,21 @@ writeBigUint64(value: bigint, littleEndian?: boolean): void
 ```
 
 ### jDataView's extra methods
+See [writeXXX methods](https://github.com/jDataView/jDataView/wiki/writeXXX-methods) to understand the `write` variants of the `set` methods.
 ```ts
+// Get a 64 bit integer. Returns a regular Number, not a BigInt.
+// For more precision, use `getBigInt64()`
 getInt64(byteOffset: number | undefined, littleEndian?: boolean): number
+// Sets a 64 bit integer. Takes a regular Number, not a BigInt.
+// For more precision, use `setBigInt64()`
 setInt64(byteOffset: number | undefined, value: number, littleEndian?: boolean): void
 writeInt64(value: number, littleEndian?: boolean): void
 
+// Get an unsigned 64 bit integer. Returns a regular Number, not a BigInt.
+// For more precision, use `getBigUint64()`
 getUint64(byteOffset: number | undefined, littleEndian?: boolean): number
+// Sets an unsigned 64 bit integer. Takes a regular Number, not a BigInt.
+// For more precision, use `setBigUint64()`
 setUint64(byteOffset: number | undefined, value: number, littleEndian?: boolean): void
 writeUint64(value: number, littleEndian?: boolean): void
 ```
