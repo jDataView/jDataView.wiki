@@ -13,7 +13,7 @@ Additionally, `getString` supports all the encodings supported by TextDecoder](h
 The setter methods for `Bytes` will accept any `ArrayLike<number>`, but the getter method will always return a `Uint8Array` of bytes.
 
 ## Reference
-
+See [writeXXX methods](https://github.com/jDataView/jDataView/wiki/writeXXX-methods) to understand the `write` variants of the `set` methods.
 ```ts
 // Read a string using the specified encoding, or binary if unspecified
 view.getString(byteLength: number, byteOffset: number | undefined, encoding = 'binary'): string
