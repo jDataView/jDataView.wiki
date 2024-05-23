@@ -4,10 +4,10 @@
 First, we need a buffer, like so
 ```js
 // jDataView.from(...args) is a helper method that constructs a new jDataView instance
-// with the provided spread arguments
+// with the provided spread arguments. It only works in little-endian.
 let view = jDataView.from(
-	0x10, 0x01, 0x00, 0x00, // Int32 - 272
-	0x90, 0xcf, 0x1b, 0x47, // Float32 - 39887.5625
+	0x00, 0x00, 0x01, 0x10, // Int32 - 272
+	0x47, 0x1b, 0xcf, 0x90, // Float32 - 39887.5625
 	0, 0, 0, 0, 0, 0, 0, 0, // 8 blank bytes
 	0x4d, 0x44, 0x32, 0x30, // String - MD20
 	0x61                    // Char - a
