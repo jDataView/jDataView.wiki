@@ -20,6 +20,8 @@ import { jDataView } from "jdataview";
 // You may also pass a string or array of numbers, and jDataView will parse
 // that into an ArrayBuffer automatically
 const view = new jDataView(new ArrayBuffer(100));
+// or you can use the static jDataView.from(..data) method
+// You can also use `const view = jDataView.from(0x00, 0x01, ...etc)`
 
 // The regular methods all work as before
 view.setInt16(0, 256, true);
