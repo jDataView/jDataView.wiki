@@ -14,6 +14,7 @@ To provide nicer ergonomics, jDataView provides a series of `writeXXX` methods t
 `writeXXX(value, ...)` _(works for any `setXXX(undefined, value, ...)` method)_
 
 ### Native `DataView` types
+See [MDN documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/DataView#instance_methods) for more information.
 ```ts
 writeFloat64(value: number, littleEndian?: boolean): void
 writeFloat32(value: number, littleEndian?: boolean): void
@@ -30,6 +31,7 @@ writeUint64(value: number, littleEndian?: boolean): void
 ```
 
 ### jDataView's extra types
+See the [Strings and Blobs](https://github.com/jDataView/jDataView/wiki/Strings-and-Blobs) and [Arbitrary‐size integers](https://github.com/jDataView/jDataView/wiki/Arbitrary%E2%80%90size-integers) pages for more information.
 ```ts
 writeBytes(value: ArrayLike<number>): void
 writeString(subString: string, encoding?: string): void
